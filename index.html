@@ -202,21 +202,21 @@
       border-radius: 18px;
       background-color: #494239;
       background-repeat: no-repeat;
-      background-position: center top;
-      background-size: 520% auto;
+      background-position: center;
+      background-size: cover;
       box-shadow: 0 15px 40px rgba(0,0,0,.2);
     }
     .food-shot.main {
       grid-row: 1 / 3;
       height: 360px;
-      background-image: url("assets/viandas-instagram-2.webp");
-      background-position: 49% 0;
+      background-image: url("../pasta.jpg");
+      background-position: 49% center;
       transform: rotate(-3deg);
     }
     .food-shot.side {
       height: 220px;
-      background-image: url("assets/viandas-instagram-1.webp");
-      background-position: 48% 0;
+      background-image: url("../suprema.jpg");
+      background-position: center;
       transform: rotate(3deg);
     }
     .food-shot-label {
@@ -304,16 +304,15 @@
       text-decoration: none;
       transition: transform .2s, box-shadow .2s;
     }
-    .menu-card:hover { box-shadow: 0 18px 35px rgba(29,32,27,.1); transform: translateY(-4px); }
     .menu-card-photo {
       min-height: 310px;
       background-color: #ded8c9;
       background-repeat: no-repeat;
-      background-position: center top;
-      background-size: 520% auto;
+      background-position: center;
+      background-size: cover;
     }
-    .menu-card-photo.pasta { background-image: url("assets/viandas-instagram-2.webp"); }
-    .menu-card-photo.suprema { background-image: url("assets/viandas-instagram-1.webp"); }
+    .menu-card-photo.pasta { background-image: url("../pasta.jpg"); }
+    .menu-card-photo.suprema { background-image: url("../suprema.jpg"); }
     .menu-card-copy {
       display: flex;
       flex-direction: column;
@@ -541,24 +540,22 @@
         <p>Pastas, viandas y platos caseros para darte un gusto. Consultanos por el menú y pedí directo.</p>
       </div>
       <div class="menu-grid">
-        <a class="menu-card" href="https://www.instagram.com/laesquinaviandas/p/DVoTZ9xESqX/" target="_blank" rel="noopener noreferrer" aria-label="Ver pastas caseras en Instagram">
-          <div class="menu-card-photo pasta" role="img" aria-label="Cappellettini y ravioles caseros"></div>
+        <article class="menu-card">
+          <div class="menu-card-photo pasta" role="img" aria-label="Plato de pastas con salsa y albahaca"></div>
           <div class="menu-card-copy">
             <span class="post-label">Un clásico de la casa</span>
             <h3>Pastas caseras</h3>
-            <p>Cappellettini y ravioles, como los viste en nuestro Instagram.</p>
-            <span class="text-link">Ver publicación ↗</span>
+            <p>Un plato de pastas con salsa y albahaca, recién hecho.</p>
           </div>
-        </a>
-        <a class="menu-card" href="https://www.instagram.com/laesquinaviandas/p/DVqurTuEZm1/" target="_blank" rel="noopener noreferrer" aria-label="Ver menú de supremas en Instagram">
-          <div class="menu-card-photo suprema" role="img" aria-label="Supremas con puré mixto"></div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-card-photo suprema" role="img" aria-label="Suprema de pollo con puré"></div>
           <div class="menu-card-copy">
             <span class="post-label">De nuestro menú</span>
             <h3>Supremas + puré</h3>
-            <p>Un plato bien casero, compartido en nuestras últimas publicaciones.</p>
-            <span class="text-link">Ver publicación ↗</span>
+            <p>Suprema de pollo crocante acompañada de puré cremoso.</p>
           </div>
-        </a>
+        </article>
       </div>
     </section>
 

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="La Esquina Viandas: comidas caseras, pastas y viandas para empresas en Villa Cura Brochero. Pedí por WhatsApp.">
+  <title>La Esquina Viandas | Hecho en Traslasierra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f4ed;
+      --ink: #1d201b;
+      --muted: #77766d;
+      --dark: #191b18;
+      --yellow: #f6cf32;
+      --green: #395343;
+      --line: rgba(29, 32, 27, .14);
+      --sans: "DM Sans", Arial, sans-serif;
+      --display: "Outfit", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.045em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--yellow);
+      color: var(--dark);
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 800;
+      transform: rotate(-5deg);
+    }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a {
+      color: #55574f;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav .nav-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: white;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+    }
+    .nav .nav-order:hover {
+      background: var(--yellow);
+      box-shadow: 0 7px 18px rgba(29,32,27,.16);
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+    .nav .nav-order:active {
+      box-shadow: 0 2px 6px rgba(29,32,27,.12);
+      transform: translateY(0) scale(.97);
+    }
+    .nav .nav-order:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    .nav .nav-order span { display: inline-block; transition: transform .2s; }
+    .nav .nav-order:hover span { transform: translate(2px, -2px); }
+
+    .hero {
+      position: relative;
+      min-height: 545px;
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      align-items: center;
+      gap: 42px;
+      overflow: hidden;
+      padding: 60px 7%;
+      border-radius: 26px;
+      background: var(--dark);
+      color: white;
+    }
+    .hero::after {
+      position: absolute;
+      right: -155px;
+      bottom: -315px;
+      width: 560px;
+      height: 560px;
+      border: 1px solid rgba(246, 207, 50, .2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(246, 207, 50, .035), 0 0 0 82px rgba(246, 207, 50, .025);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 21px;
+      height: 2px;
+      background: var(--yellow);
+      content: "";
+    }
+    .hero .eyebrow { color: var(--yellow); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 525px;
+      margin-bottom: 20px;
+      font-family: var(--display);
+      font-size: clamp(58px, 7vw, 88px);
+      font-weight: 700;
+      letter-spacing: -.075em;
+      line-height: .96;
+    }
+    h1 span { color: var(--yellow); }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 400px;
+      margin-bottom: 27px;
+      color: rgba(255,255,255,.7);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid var(--yellow);
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { background: #ffdb4f; transform: translateY(-2px); }
+    .button svg { width: 17px; height: 17px; }
+    .button.ghost {
+      border-color: rgba(255,255,255,.27);
+      background: transparent;
+      color: white;
+    }
+    .button.ghost:hover { background: rgba(255,255,255,.08); }
+
+    .food-collage {
+      position: relative;
+      z-index: 1;
+      min-height: 385px;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      grid-template-rows: 1fr .75fr;
+      gap: 13px;
+      align-items: center;
+    }
+    .food-shot {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 4px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background-color: #494239;
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: 520% auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    }
+    .food-shot.main {
+      grid-row: 1 / 3;
+      height: 360px;
+      background-image: url("assets/viandas-instagram-2.webp");
+      background-position: 49% 0;
+      transform: rotate(-3deg);
+    }
+    .food-shot.side {
+      height: 220px;
+      background-image: url("assets/viandas-instagram-1.webp");
+      background-position: 48% 0;
+      transform: rotate(3deg);
+    }
+    .food-shot-label {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--yellow);
+      color: var(--dark);
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .years-stamp {
+      justify-self: center;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50%;
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      transform: rotate(8deg);
+    }
+    .years-stamp strong { color: var(--yellow); font-family: var(--display); font-size: 30px; line-height: 1; }
+    .years-stamp span { margin-top: 5px; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+    .ticker {
+      display: flex;
+      justify-content: center;
+      gap: clamp(16px, 3.8vw, 48px);
+      padding: 23px 10px;
+      border-bottom: 1px solid var(--line);
+      color: #42463d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .ticker span::before { margin-right: 12px; color: #bc8e09; content: "✳"; }
+
+    .section { padding-block: 100px; }
+    .section-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 35px;
+    }
+    .section-top .eyebrow { margin-bottom: 12px; }
+    h2 {
+      margin-bottom: 0;
+      font-family: var(--display);
+      font-size: clamp(39px, 5vw, 58px);
+      font-weight: 600;
+      letter-spacing: -.065em;
+      line-height: 1;
+    }
+    .section-top > p {
+      max-width: 350px;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .menu-card {
+      min-height: 310px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fffdf8;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .menu-card:hover { box-shadow: 0 18px 35px rgba(29,32,27,.1); transform: translateY(-4px); }
+    .menu-card-photo {
+      min-height: 310px;
+      background-color: #ded8c9;
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: 520% auto;
+    }
+    .menu-card-photo.pasta { background-image: url("assets/viandas-instagram-2.webp"); }
+    .menu-card-photo.suprema { background-image: url("assets/viandas-instagram-1.webp"); }
+    .menu-card-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 26px;
+    }
+    .post-label {
+      margin-bottom: 13px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #f4e9b4;
+      color: #64500b;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .menu-card h3 {
+      margin-bottom: 10px;
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -.04em;
+      line-height: 1.05;
+    }
+    .menu-card p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .text-link { color: var(--green); font-size: 12px; font-weight: 700; }
+
+    .promise {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 30px;
+      align-items: stretch;
+      padding-bottom: 100px;
+    }
+    .promise-copy {
+      padding: 46px;
+      border-radius: 22px;
+      background: var(--yellow);
+    }
+    .promise-copy .eyebrow { color: var(--dark); }
+    .promise-copy h2 { max-width: 480px; margin-bottom: 18px; font-size: clamp(37px, 4vw, 52px); }
+    .promise-copy p { max-width: 420px; margin-bottom: 0; color: #47412c; font-size: 14px; line-height: 1.75; }
+    .promise-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 34px;
+      border-radius: 22px;
+      background: var(--green);
+      color: white;
+    }
+    .promise-side .eyebrow { color: #f2e7cb; }
+    .promise-side h3 {
+      margin-bottom: 12px;
+      font-family: var(--display);
+      font-size: 31px;
+      font-weight: 600;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+    .promise-side p { margin-bottom: 0; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.7; }
+    .promise-side .button { align-self: flex-start; }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding-block: 31px;
+      border-top: 1px solid var(--line);
+    }
+    .contact .eyebrow { margin-bottom: 10px; }
+    .contact h2 { font-size: 31px; }
+    .contact p:not(.eyebrow) { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .footer-inner a { text-decoration: none; }
+    .footer-inner a:hover { color: var(--ink); }
+    .whatsapp-float {
+      position: fixed;
+      z-index: 20;
+      right: 24px;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 0 21px;
+      border: 2px solid rgba(255,255,255,.82);
+      border-radius: 999px;
+      background: #20b95a;
+      box-shadow: 0 9px 28px rgba(0,0,0,.22);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, box-shadow .2s, transform .2s;
+    }
+    .whatsapp-float:hover {
+      background: #159447;
+      box-shadow: 0 12px 32px rgba(0,0,0,.26);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .whatsapp-float svg { width: 23px; height: 23px; flex: 0 0 auto; }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr 1fr; gap: 20px; padding-inline: 5%; }
+      .food-collage { min-height: 330px; }
+      .food-shot.main { height: 310px; }
+      .food-shot.side { height: 185px; }
+      .menu-card { grid-template-columns: 1fr; }
+      .menu-card-photo { min-height: 230px; }
+      .menu-card-copy { min-height: 220px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { min-height: 70px; }
+      .brand { font-size: 15px; }
+      .brand-mark { width: 34px; height: 34px; font-size: 20px; }
+      .nav { gap: 0; }
+      .nav a:not(.nav-order) { display: none; }
+      .nav .nav-order { padding: 10px 13px; font-size: 11px; }
+      .hero { grid-template-columns: 1fr; gap: 22px; min-height: 0; padding: 43px 24px 24px; border-radius: 20px; }
+      h1 { max-width: 460px; font-size: clamp(57px, 15vw, 80px); }
+      .hero-copy > p:not(.eyebrow) { font-size: 14px; }
+      .food-collage { min-height: 310px; grid-template-columns: 1.05fr .95fr; }
+      .food-shot.main { height: 285px; }
+      .food-shot.side { height: 175px; }
+      .years-stamp { width: 93px; height: 93px; }
+      .years-stamp strong { font-size: 25px; }
+      .ticker { justify-content: flex-start; gap: 20px; overflow-x: auto; white-space: nowrap; font-size: 9px; }
+      .ticker span::before { margin-right: 7px; }
+      .section { padding-block: 70px; }
+      .section-top { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .section-top > p { font-size: 13px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 14px; }
+      .menu-card { grid-template-columns: .9fr 1.1fr; min-height: 250px; }
+      .menu-card-photo { min-height: 250px; }
+      .menu-card-copy { min-height: 0; padding: 18px; }
+      .menu-card h3 { font-size: 21px; }
+      .menu-card p { font-size: 11px; }
+      .promise { grid-template-columns: 1fr; gap: 14px; padding-bottom: 70px; }
+      .promise-copy { padding: 32px 26px; }
+      .promise-side { min-height: 260px; padding: 28px; }
+      .contact { align-items: flex-start; flex-direction: column; padding-block: 27px; }
+      .footer-inner { min-height: 72px; flex-wrap: wrap; padding-block: 15px; }
+      .footer-inner > span:nth-child(2) { display: none; }
+      .whatsapp-float {
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        min-height: 54px;
+        padding-inline: 17px;
+        font-size: 13px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="La Esquina Viandas, inicio">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span>la esquina viandas</span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#especialidades">Qué cocinamos</a>
+      <a href="#historia">Nuestra historia</a>
+      <a class="nav-order" href="https://maps.app.goo.gl/LsFWuaHLPNb1LVNH8" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Villa Cura Brochero · Traslasierra</p>
+        <h1 id="hero-title">Comer rico. <span>Sentirse en casa.</span></h1>
+        <p>Viandas caseras, pastas y comida para compartir. Hecho acá, con sabor de verdad.</p>
+        <div class="actions">
+          <a class="button" href="https://wa.me/543544636656" target="_blank" rel="noopener noreferrer">
+            Hacé tu pedido
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="button ghost" href="https://www.instagram.com/laesquinaviandas/" target="_blank" rel="noopener noreferrer">Ver Instagram</a>
+        </div>
+      </div>
+      <div class="food-collage" aria-label="Platos publicados por La Esquina Viandas">
+        <div class="food-shot main" role="img" aria-label="Pastas caseras de La Esquina Viandas"></div>
+        <div class="food-shot side" role="img" aria-label="Supremas con puré mixto"></div>
+        <div class="years-stamp"><strong>17</strong><span>años<br>en Brochero</span></div>
+      </div>
+    </section>
+
+    <div class="wrap ticker" aria-label="Nuestros servicios">
+      <span>Comida casera</span>
+      <span>Viandas para empresas</span>
+      <span>Venta al público</span>
+      <span>Delivery</span>
+    </div>
+
+    <section class="wrap section" id="especialidades">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">Del Instagram a tu mesa</p>
+          <h2>Hoy pinta algo rico.</h2>
+        </div>
+        <p>Pastas, viandas y platos caseros para darte un gusto. Consultanos por el menú y pedí directo.</p>
+      </div>
+      <div class="menu-grid">
+        <a class="menu-card" href="https://www.instagram.com/laesquinaviandas/p/DVoTZ9xESqX/" target="_blank" rel="noopener noreferrer" aria-label="Ver pastas caseras en Instagram">
+          <div class="menu-card-photo pasta" role="img" aria-label="Cappellettini y ravioles caseros"></div>
+          <div class="menu-card-copy">
+            <span class="post-label">Un clásico de la casa</span>
+            <h3>Pastas caseras</h3>
+            <p>Cappellettini y ravioles, como los viste en nuestro Instagram.</p>
+            <span class="text-link">Ver publicación ↗</span>
+          </div>
+        </a>
+        <a class="menu-card" href="https://www.instagram.com/laesquinaviandas/p/DVqurTuEZm1/" target="_blank" rel="noopener noreferrer" aria-label="Ver menú de supremas en Instagram">
+          <div class="menu-card-photo suprema" role="img" aria-label="Supremas con puré mixto"></div>
+          <div class="menu-card-copy">
+            <span class="post-label">De nuestro menú</span>
+            <h3>Supremas + puré</h3>
+            <p>Un plato bien casero, compartido en nuestras últimas publicaciones.</p>
+            <span class="text-link">Ver publicación ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap promise" id="historia">
+      <div class="promise-copy">
+        <p class="eyebrow">De acá, de siempre</p>
+        <h2>17 años compartiendo algo rico.</h2>
+        <p>La Esquina celebra su camino junto a la gente de Villa Cura Brochero. Gracias por elegirnos, acompañarnos y ser parte de esta historia.</p>
+      </div>
+      <div class="promise-side">
+        <div>
+          <p class="eyebrow">¿Almuerzo resuelto?</p>
+          <h3>Pedí tu vianda o consultá por el menú.</h3>
+          <p>También preparamos viandas para empresas y tenemos venta al público.</p>
+        </div>
+        <a class="button" href="https://wa.me/543544636656" target="_blank" rel="noopener noreferrer">
+          WhatsApp · 3544 636656
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="ubicacion">
+      <div>
+        <p class="eyebrow">Estamos en Traslasierra</p>
+        <h2>Villa Cura Brochero</h2>
+        <p>Consultas y pedidos por WhatsApp o Instagram.</p>
+      </div>
+      <a class="button" href="https://www.instagram.com/laesquinaviandas/" target="_blank" rel="noopener noreferrer">Seguinos en Instagram ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#" aria-label="La Esquina Viandas, inicio">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>la esquina viandas</span>
+      </a>
+      <span>Comida casera hecha en Traslasierra.</span>
+      <a href="https://www.instagram.com/laesquinaviandas/" target="_blank" rel="noopener noreferrer">@laesquinaviandas ↗</a>
+    </div>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/543544636656" target="_blank" rel="noopener noreferrer" aria-label="Hacé tu pedido por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M20.1 11.7a8.1 8.1 0 0 1-12 7.1L4 20l1.2-4a8.1 8.1 0 1 1 14.9-4.3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.1-.7 1.5-.5.5-1.2.7-2 .6-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.5-.2-.9.1-1.6.5-2.1.3-.3.6-.5.8-.5Z" fill="currentColor"/>
+    </svg>
+    <span>Hacé tu pedido</span>
+  </a>
+</body>
+</html>

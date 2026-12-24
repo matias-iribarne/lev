@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ed">
   <meta name="description" content="La Esquina Viandas: comidas caseras, pastas y viandas para empresas en Villa Cura Brochero. Pedí por WhatsApp.">
-  <title>La Esquina Viandas | Hecho en Traslasierra</title>
+  <title>La Esquina Viandas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -406,8 +406,7 @@
       color: var(--muted);
       font-size: 11px;
     }
-    .footer-inner a { text-decoration: none; }
-    .footer-inner a:hover { color: var(--ink); }
+    .footer-credit { font-size: 12px; font-weight: 600; }
     .whatsapp-float {
       position: fixed;
       z-index: 20;
@@ -478,7 +477,6 @@
       .promise-side { min-height: 260px; padding: 28px; }
       .contact { align-items: flex-start; flex-direction: column; padding-block: 27px; }
       .footer-inner { min-height: 72px; flex-wrap: wrap; padding-block: 15px; }
-      .footer-inner > span:nth-child(2) { display: none; }
       .whatsapp-float {
         right: 16px;
         bottom: calc(16px + env(safe-area-inset-bottom));
@@ -497,7 +495,7 @@
   <header class="wrap topbar">
     <a class="brand" href="#" aria-label="La Esquina Viandas, inicio">
       <span class="brand-mark" aria-hidden="true">E</span>
-      <span>la esquina viandas</span>
+      <span>La Esquina Viandas</span>
     </a>
     <nav class="nav" aria-label="Navegación principal">
       <a href="#especialidades">Qué cocinamos</a>
@@ -595,12 +593,7 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <a class="brand" href="#" aria-label="La Esquina Viandas, inicio">
-        <span class="brand-mark" aria-hidden="true">E</span>
-        <span>la esquina viandas</span>
-      </a>
-      <span>Comida casera hecha en Traslasierra.</span>
-      <a href="https://www.instagram.com/laesquinaviandas/" target="_blank" rel="noopener noreferrer">@laesquinaviandas ↗</a>
+      <span class="footer-credit">Diseño y desarrollo por Cyberfix · Matías Iribarne</span>
     </div>
   </footer>
   <a class="whatsapp-float" href="https://wa.me/543544636656" target="_blank" rel="noopener noreferrer" aria-label="Hacé tu pedido por WhatsApp">
